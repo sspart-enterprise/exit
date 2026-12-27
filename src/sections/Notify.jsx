@@ -34,9 +34,9 @@ export default function Notify() {
     <Box id="notify" component="section" sx={{ py: { xs: 9, md: 14 }, bgcolor: ink, color: '#fff', scrollMarginTop: 64 }}>
       <Container maxWidth="xl" sx={{ display: 'grid', gap: { xs: 5, md: 10 }, alignItems: 'center', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '6fr 5fr' } }}>
         <Box>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.8rem' } }}>Be there when it opens.</Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2.3rem', md: '3.8rem' } }}>Be there when it starts.</Typography>
           <Typography sx={{ mt: 2.5, maxWidth: 480, fontSize: { xs: 17, md: 19 }, lineHeight: 1.65, color: '#C9DAF2' }}>
-            Exit Trade is opening soon. Leave your details and we’ll send you how it works now, and one email the day you can start.
+            Funded account is starting soon. Leave your details and we’ll send you how it works now, and one email the day you can start.
           </Typography>
         </Box>
         <Box sx={{ p: { xs: 3, md: 4.5 }, borderRadius: 6, bgcolor: '#fff', color: ink }}>

@@ -13,7 +13,7 @@ const faq = [
   ['Can I lose more than the fee?', 'No. Trading losses come out of Exit’s capital. The plan fee is all you pay.'],
   ['Can I withdraw the capital?', 'No. The capital is Exit’s and is only for trading. The profit you make with it is shared, and your part is paid to your bank.'],
   ['What can I trade?', 'Stocks, futures and options on NSE and BSE, and commodities on MCX. You don’t need a broker account or a deposit.'],
-  ['When does it open?', 'Soon. Leave your email and we’ll write to you the day it does.'],
+  ['When does it start?', 'Soon. Leave your email and we’ll write to you the day it does.'],
 ];
 
 function Plan({ p }) {
@@ -58,7 +58,7 @@ export default function FundedDetails() {
         </Typography>
 
         <Typography variant="h3" sx={{ mt: { xs: 7, md: 10 }, mb: 2, fontSize: { xs: 26, md: 32 } }}>Questions people ask</Typography>
-        {faq.filter(([q]) => !tradeOpen || q !== 'When does it open?').map(([q, a]) => (
+        {faq.filter(([q]) => !tradeOpen || q !== 'When does it start?').map(([q, a]) => (
           <Box component="details" key={q} name="funded-faq" sx={{ borderTop: '1px solid rgba(18,40,74,.14)', '&[open] summary svg': { transform: 'rotate(45deg)' } }}>
             <Box component="summary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, py: 2.2, cursor: 'pointer', listStyle: 'none', fontSize: { xs: 17, md: 19 }, fontWeight: 600, color: ink,
               '&::-webkit-details-marker': { display: 'none' }, '&:hover, &:focus-visible': { color: accent } }}>
