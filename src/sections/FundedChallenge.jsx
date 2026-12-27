@@ -144,7 +144,7 @@ export default function FundedChallenge() {
             {!tradeOpen && <Typography sx={{ mt: { xs: 2, md: 3 }, color: sapphire, fontSize: 15, fontWeight: 700 }}>Coming soon</Typography>}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: tradeOpen ? { xs: 2.5, md: 3.5 } : 1.2 }}>
               <Button size="large" variant="contained" href={mainAction.href} sx={{ py: { xs: 1.3, md: 1.6 }, px: 3.6, fontSize: 16 }}>{mainAction.label}</Button>
-              <Button size="large" variant="outlined" href="#plans" sx={{ py: { xs: 1.3, md: 1.6 }, px: 3.2, fontSize: 16, borderColor: 'rgba(18,40,74,.25)' }}>Plans and rules</Button>
+              <Button size="large" variant="outlined" href="#plans" sx={{ py: { xs: 1.3, md: 1.6 }, px: 3.2, fontSize: 16, borderColor: 'rgba(18,40,74,.25)' }}>See the plans</Button>
             </Box>
             <Box sx={{ display: { xs: 'none', md: 'block' } }}>
           <Steps drawn={drawn} reduce={reduce} active={active} />
@@ -213,7 +213,7 @@ export default function FundedChallenge() {
           <Steps drawn={drawn} reduce={reduce} active={active} />
             </Box>
             <Typography variant="caption" component="p" sx={{ mt: { xs: 2, md: 3 }, pr: { sm: 9, lg: 0 }, color: soft, opacity: 0.75, fontSize: 11.5 }}>
-              Sample account, for illustration only. Trading involves risk. See the plans and rules below.
+              Sample account, for illustration only. Trading involves risk. See the plans below.
             </Typography>
           </Box>
         </Container>
