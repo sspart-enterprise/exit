@@ -47,7 +47,7 @@ export const gaMeasurementId = 'G-366XWVG14Z';
 export const tradeUrl = 'https://trade.exitstocks.com';
 // Exit Trade launch: funded-account hero slide + section, nav link, and Login → Exit Trade. Flip to true when trade web is ready.
 export const tradeLive = true;
-// Funded account shown, but Exit Trade isn't open: its buttons say "Coming soon" and link nowhere. Flip to true at launch.
+// Funded account shown, but Exit Trade isn't open: its button says "Get notified" and opens Exit Trade's launch email form. Flip to true at launch.
 export const tradeOpen = false;
 
 // Shown as "coming soon"; not offered on the contact form until they open (and added to office_names()).

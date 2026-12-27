@@ -141,9 +141,10 @@ export default function FundedChallenge() {
             <Typography sx={{ mt: { xs: 2, md: 2.5 }, maxWidth: 420, color: soft, fontSize: { xs: 16, md: 18 }, lineHeight: 1.6, '@media (max-width: 899px) and (max-height: 760px)': { display: 'none' } }}>
               Trade a fully funded account on Exit Trade. Hit the target and get paid.
             </Typography>
-            <Button size="large" variant="contained" href={tradeOpen ? tradeUrl : undefined} disabled={!tradeOpen} sx={{ mt: { xs: 2.5, md: 3.5 }, py: { xs: 1.3, md: 1.6 }, px: 3.6, fontSize: 16, bgcolor: sapphire, '&:hover': { bgcolor: '#24508E' }, '&.Mui-disabled': { bgcolor: sapphire, color: '#fff' },
+            {!tradeOpen && <Typography sx={{ mt: { xs: 2, md: 3 }, color: sapphire, fontSize: 15, fontWeight: 700 }}>Coming soon</Typography>}
+            <Button size="large" variant="contained" href={tradeOpen ? tradeUrl : `${tradeUrl}/#notify`} sx={{ mt: tradeOpen ? { xs: 2.5, md: 3.5 } : 1.2, py: { xs: 1.3, md: 1.6 }, px: 3.6, fontSize: 16, bgcolor: sapphire, '&:hover': { bgcolor: '#24508E' },
               boxShadow: '0 18px 36px -14px rgba(53,103,170,.6)' }}>
-              {tradeOpen ? 'Get a funded account' : 'Coming soon'}
+              {tradeOpen ? 'Get a funded account' : 'Get notified'}
             </Button>
             <Box sx={{ display: { xs: 'none', md: 'block' } }}>
           <Steps drawn={drawn} reduce={reduce} active={active} />
