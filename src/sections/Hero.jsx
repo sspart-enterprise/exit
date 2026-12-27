@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box, Container, Typography, ButtonBase, Button } from '@mui/material';
+import { Box, Container, Typography, Button } from '@mui/material';
 import { m, useReducedMotion } from 'framer-motion';
-import { offices, stats, tradeLive, tradeOpen, tradeUrl } from '../config';
+import { mainAction, offices, stats, tradeLive } from '../config';
 import FundedCard from '../components/FundedCard';
 import HeroRibbon from '../components/HeroRibbon';
 import { hold } from '../components/pace';
 import { keyframes } from '@emotion/react';
-import { ink } from '../theme';
+import { ink, mist } from '../theme';
 
 const ease = [0.22, 1, 0.36, 1];
 // the opening fade runs as a CSS animation on the graphics chip, so it stays smooth even while the phone is busy
@@ -19,39 +19,10 @@ const rule = '1px solid rgba(18,40,74,.12)';
 
 // Where the market scene sits for each state of the first screen.
 const ORB = { cloud: 'cloud', scores: 'cloud', picks: 'picks', trade: 'picks', invest: 'invest' };
-// Plays once on arrival so the two doors explain themselves without reading: market forms, it is scored,
+// Plays once on arrival so the page explains itself without reading: market forms, it is scored,
 // the picks light up, a funded account rises out of them, then they fold into a portfolio. Then it waits.
-// the ribbon builds and the picks light up; after 10s the two doors take turns, forever
+// the ribbon builds and the picks light up; after 10s the funded account and the portfolio take turns, forever
 const LOOP_AFTER = 10000, LOOP_EVERY = 5000;
-
-const doors = [
-  { key: 'trade', dot: gold, label: 'Trade with us', href: tradeOpen ? tradeUrl : '#funded' },
-  { key: 'invest', dot: blue, label: 'Invest with our models', href: '#contact' },
-];
-
-function Doors({ mode, setHover }) {
-  return (
-    <Box role="group" aria-label="Choose how to start"
-      sx={{ display: 'inline-flex', p: { xs: 0.4, sm: 0.6 }, gap: 0.4, borderRadius: 99,
-        bgcolor: 'rgba(255,255,255,.8)', backdropFilter: 'blur(14px)', boxShadow: '0 24px 60px -28px rgba(10,24,48,.45), 0 0 0 1px rgba(18,40,74,.08)' }}>
-      {doors.map((d) => {
-        const on = mode === d.key;
-        const fill = d.key === 'trade' ? ink : blue;
-        return (
-          <ButtonBase key={d.key} component="a" href={d.href}
-            onMouseEnter={() => setHover(d.key)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(d.key)} onBlur={() => setHover(null)}
-            sx={{ gap: 1.25, px: { xs: 1.6, sm: 3, md: 3.5 }, py: { xs: 0.9, sm: 1.5, md: 2 }, borderRadius: 99, justifyContent: 'center',
-              fontSize: { xs: 12.5, sm: 16, md: 17 }, fontWeight: 600, whiteSpace: 'nowrap', letterSpacing: '-0.01em',
-              color: on ? '#fff' : ink, bgcolor: on ? fill : 'transparent',
-              transition: 'background-color .35s, color .35s', '&:hover': { bgcolor: fill, color: '#fff' } }}>
-            <Box component="span" sx={{ display: { xs: 'none', sm: 'block' }, width: 9, height: 9, borderRadius: '50%', bgcolor: d.dot, boxShadow: `0 0 0 4px ${d.dot}33`, flexShrink: 0 }} />
-            {d.label}
-          </ButtonBase>
-        );
-      })}
-    </Box>
-  );
-}
 
 // a line that compiles: scrambled digits and symbols resolve into the words, left to right, then a cursor blinks
 // symbols grouped by width, so each one roughly fills the letter it stands in for and never spills onto its neighbours
@@ -109,11 +80,8 @@ export default function Hero() {
   }, [decoded]);
   const scene = useRef({ current: 'picks' }).current;
   const [step, setStep] = useState(reduce ? 'picks' : 'cloud');
-  const [hover, setHover] = useState(null);
-  // hovering a door shows it; letting go hands the scene back to the loop
-  const mode = hover ?? step;
+  const mode = step;
   scene.current = ORB[mode] ?? 'picks';
-  const onHover = setHover;
 
   useEffect(() => {
     if (reduce) return;
@@ -136,7 +104,7 @@ export default function Hero() {
         <Box aria-hidden sx={{ position: 'absolute', left: '50%', top: '74.5%', width: { xs: 420, md: 620 }, height: { xs: 460, md: 720 }, transform: 'translate(-50%, -50%)', borderRadius: '50%',
           background: 'radial-gradient(closest-side, rgba(201,165,75,.14), rgba(58,109,181,.05) 55%, transparent)' }} />
 
-        {/* the words: a headline and two doors, nothing else */}
+        {/* the words: a headline and two buttons, nothing else */}
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 3, flex: 'none', pt: { xs: 13, md: '13vh' }, textAlign: 'center' }}>
           {/* an introduction, said the way a person would: who we are, then what that means for you */}
           <Box sx={{ ...enter(24, 0, 0.8), maxWidth: { xs: 360, sm: 680, md: 1200 }, mx: 'auto', textShadow: '0 0 40px #fff, 0 0 18px #fff' }}>
@@ -150,7 +118,12 @@ export default function Hero() {
           </Box>
           {/* the button follows the headline; when it has landed, the words unscramble */}
           <Box onAnimationEnd={() => setTimeout(() => setFaded(true), 100)} sx={{ ...enter(16, 0.6, 0.6), mt: { xs: 4, md: 5 } }}>
-            {tradeLive ? <Doors mode={mode} setHover={onHover} /> : (
+            {tradeLive ? (
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1.5 }}>
+                <Button size="large" variant="contained" href={mainAction.href} sx={{ py: { xs: 1.4, md: 1.8 }, px: { xs: 3, md: 4.5 }, fontSize: { xs: 16, md: 17 } }}>{mainAction.label}</Button>
+                <Button size="large" variant="outlined" href="#funded" sx={{ py: { xs: 1.4, md: 1.8 }, px: { xs: 3, md: 4.5 }, fontSize: { xs: 16, md: 17 }, bgcolor: '#fff', borderColor: 'rgba(18,40,74,.25)', '&:hover': { bgcolor: mist } }}>Know more</Button>
+              </Box>
+            ) : (
               <Button size="large" variant="contained" href="#contact" sx={{ py: 1.8, px: 4, fontSize: 17 }}>Book a free consultation</Button>
             )}
           </Box>

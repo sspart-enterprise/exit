@@ -4,8 +4,10 @@ import Hero from './sections/Hero';
 import Services from './sections/Services';
 import Why from './sections/Why';
 import FundedChallenge from './sections/FundedChallenge';
+import FundedDetails from './sections/FundedDetails';
+import Notify from './sections/Notify';
 import QuantStory from './sections/QuantStory';
-import { tradeLive } from './config';
+import { tradeLive, tradeOpen } from './config';
 import Footer from './sections/Footer';
 import Legal, { legalDocs } from './sections/Legal';
 import FloatingActions from './components/FloatingActions';
@@ -69,7 +71,7 @@ export default function App() {
       {legal ? <Legal doc={legal} /> : (
         <main>
           <Hero />
-          {tradeLive && <FundedChallenge />}
+          {tradeLive && <><FundedChallenge /><FundedDetails />{!tradeOpen && <Notify />}</>}
           <QuantStory />
           <Services />
           <Why />

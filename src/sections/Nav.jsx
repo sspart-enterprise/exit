@@ -3,7 +3,7 @@ import { AppBar, Toolbar, Box, Button, IconButton, Drawer, List, ListItemButton,
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { ink } from '../theme';
-import { company, tradeLive, tradeOpen, tradeUrl } from '../config';
+import { company, mainAction, signInUrl, tradeLive } from '../config';
 
 export const links = [
   ...(tradeLive ? [['Funded Account', '#funded']] : []),
@@ -13,6 +13,7 @@ export const links = [
   ['SIP Calculator', '#calculator'],
   ['Risk Check', '#risk'],
   ['Offices', '#offices'],
+  ['Contact', '#contact'],
 ];
 
 export default function Nav() {
@@ -36,16 +37,16 @@ export default function Nav() {
           <Box sx={{ flex: 1 }} />
           <Box sx={{ display: { xs: 'none', lg: 'flex' }, gap: 0.5, mr: 2 }}>
             {links.map(([label, href]) => (
-              <Button key={href} href={href} color="inherit" sx={{ fontWeight: 500, px: 1.5, whiteSpace: 'nowrap', '&:hover': { bgcolor: 'rgba(18,40,74,.05)' } }}>
+              <Button key={href} href={href} color="inherit" sx={{ fontWeight: 500, px: { lg: 1, xl: 1.5 }, minWidth: 0, whiteSpace: 'nowrap', '&:hover': { bgcolor: 'rgba(18,40,74,.05)' } }}>
                 {label}
               </Button>
             ))}
           </Box>
-          <Button color="inherit" href={tradeOpen ? `${tradeUrl}/signin` : 'portal.html'} sx={{ display: { xs: 'none', sm: 'inline-flex' }, mr: 1, fontWeight: 500 }}>
-            Login
+          <Button color="inherit" href={signInUrl} sx={{ display: { xs: 'none', sm: 'inline-flex' }, mr: 1, px: 1.5, fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0 }}>
+            Sign in
           </Button>
-          <Button variant="contained" href="#contact" sx={{ display: { xs: 'none', sm: 'inline-flex' }, py: 1, whiteSpace: 'nowrap' }}>
-            Book consultation
+          <Button variant="contained" href={mainAction.href} sx={{ py: 1, px: { xs: 2, sm: 3 }, whiteSpace: 'nowrap', flexShrink: 0 }}>
+            {mainAction.label}
           </Button>
           <IconButton sx={{ display: { lg: 'none' }, ml: 1, color: ink }} onClick={() => setOpen(true)} aria-label="Open menu">
             <MenuIcon />
@@ -58,15 +59,15 @@ export default function Nav() {
           <IconButton onClick={() => setOpen(false)} aria-label="Close menu"><CloseIcon /></IconButton>
         </Box>
         <List sx={{ px: 2 }}>
-          {[...links, ['Contact', '#contact']].map(([label, href]) => (
+          {links.map(([label, href]) => (
             <ListItemButton key={href} component="a" href={href} onClick={() => setOpen(false)} sx={{ borderBottom: '1px solid rgba(18,40,74,.1)', py: 2 }}>
               <ListItemText primary={label} slotProps={{ primary: { sx: { fontSize: 20, fontWeight: 500, color: ink } } }} />
             </ListItemButton>
           ))}
         </List>
         <Box sx={{ p: 3, mt: 'auto' }}>
-          <Button fullWidth variant="contained" href="#contact" onClick={() => setOpen(false)}>Book consultation</Button>
-          <Button fullWidth variant="outlined" href={tradeOpen ? `${tradeUrl}/signin` : 'portal.html'} sx={{ mt: 1.5, borderColor: 'rgba(18,40,74,.25)' }}>Login</Button>
+          <Button fullWidth variant="contained" href={mainAction.href} onClick={() => setOpen(false)}>{mainAction.label}</Button>
+          <Button fullWidth variant="outlined" href={signInUrl} sx={{ mt: 1.5, borderColor: 'rgba(18,40,74,.25)' }}>Sign in</Button>
         </Box>
       </Drawer>
     </AppBar>
