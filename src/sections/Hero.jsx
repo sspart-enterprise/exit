@@ -38,13 +38,14 @@ function Doors({ mode, setHover }) {
       {doors.map((d) => {
         const on = mode === d.key;
         const fill = d.key === 'trade' ? ink : blue;
+        const dot = on && d.key === 'invest' ? '#fff' : d.dot; // blue on blue would vanish
         return (
           <ButtonBase key={d.key} component="a" href={d.href}
             onMouseEnter={() => setHover(d.key)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(d.key)} onBlur={() => setHover(null)}
             sx={{ gap: 1.5, px: { xs: 1, sm: 3.5, md: 4.5 }, py: { xs: 1.4, md: 1.7 }, borderRadius: { xs: 4, sm: 99 }, justifyContent: 'center',
               color: on ? '#fff' : ink, bgcolor: on ? fill : 'transparent',
               transition: 'background-color .35s, color .35s', '&:hover, &:focus-visible': { bgcolor: fill, color: '#fff' } }}>
-            <Box component="span" sx={{ display: { xs: 'none', sm: 'block' }, width: 9, height: 9, borderRadius: '50%', bgcolor: d.dot, boxShadow: `0 0 0 4px ${d.dot}33`, flexShrink: 0 }} />
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'block' }, width: 9, height: 9, borderRadius: '50%', bgcolor: dot, boxShadow: `0 0 0 4px ${dot}${dot === '#fff' ? '4' : '33'}`, transition: 'background-color .35s, box-shadow .35s', flexShrink: 0 }} />
             <Box component="span" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
               <Box component="span" sx={{ display: 'block', fontSize: { xs: 15, sm: 17, md: 18 }, fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.01em' }}>{d.label}</Box>
               <Box component="span" sx={{ display: 'block', mt: 0.3, fontSize: { xs: 12.5, sm: 14 }, lineHeight: 1.35, opacity: 0.8 }}>{d.line}</Box>
