@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box, Container, Typography, Stack } from '@mui/material';
+import { Box, Button, Container, Typography, Stack } from '@mui/material';
 import { m, useInView } from 'framer-motion';
 import { ink, navy } from '../theme';
 
@@ -150,6 +150,7 @@ export default function QuantStory() {
                 </Stack>
               ))}
             </Box>
+            <Button size="large" variant="contained" href="#contact" sx={{ mt: 4, ml: { sm: 6 } }}>Book a free consultation</Button>
             <Typography sx={{ mt: 3, fontSize: 12, color: 'text.secondary' }}>Sample market, for illustration only. Model scores don't guarantee returns.</Typography>
           </Box>
         </Box>
