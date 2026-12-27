@@ -16,6 +16,9 @@ const faq = [
   ['When does it start?', 'Soon. Leave your email and we’ll write to you the day it does.'],
 ];
 
+// Account rules, not benefits: the Terms and the checkout carry them.
+const RULE = /^(Trade \d+ working days|Losses cut at )/;
+
 function Plan({ p }) {
   return (
     <Box component="li" sx={{ display: 'flex', flexDirection: 'column', p: { xs: 3, md: 4 }, borderRadius: 6, bgcolor: '#fff', border: '1px solid', borderColor: p.recommended ? accent : 'rgba(18,40,74,.12)' }}>
@@ -24,7 +27,7 @@ function Plan({ p }) {
       <Typography sx={{ mt: 1, color: 'text.secondary' }}><Box component="b" sx={{ color: ink, fontSize: 20 }}>{inr(p.price)}</Box> one-time fee</Typography>
       <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 3, mb: 4, display: 'grid', gap: 1.4 }}>
         {/* the first line repeats the capital above */}
-        {p.features.split(',').slice(1).map((f) => (
+        {p.features.split(',').slice(1).filter((f) => !RULE.test(f)).map((f) => (
           <Box component="li" key={f} sx={{ display: 'flex', gap: 1.2, fontSize: 15.5, lineHeight: 1.5 }}>
             <CheckIcon sx={{ fontSize: 20, color: accent, mt: '2px', flexShrink: 0 }} />{f}
           </Box>
@@ -50,11 +53,11 @@ export default function FundedDetails() {
         ) : (
           <Box component="ul" aria-busy={!plans} sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 1fr' } }}>
             {plans ? plans.map((p) => <Plan key={p.id} p={p} />)
-              : [0, 1].map((i) => <Skeleton key={i} component="li" variant="rounded" height={520} sx={{ borderRadius: 6 }} />)}
+              : [0, 1].map((i) => <Skeleton key={i} component="li" variant="rounded" height={450} sx={{ borderRadius: 6 }} />)}
           </Box>
         )}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5 }}>
-          Trading involves risk. Plans may change before launch. <Link href={`${tradeUrl}/legal`}>Terms and conditions</Link> apply.
+          Trading involves risk. Plans may change before launch. The account rules are in the <Link href={`${tradeUrl}/legal`}>Terms and conditions</Link>.
         </Typography>
 
         <Typography variant="h3" sx={{ mt: { xs: 7, md: 10 }, mb: 2, fontSize: { xs: 26, md: 32 } }}>Questions people ask</Typography>
