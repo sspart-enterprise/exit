@@ -3,7 +3,7 @@ import { AppBar, Toolbar, Box, Button, IconButton, Drawer, List, ListItemButton,
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { ink } from '../theme';
-import { company, mainAction, signInUrl, tradeLive } from '../config';
+import { company, mainAction, tradeLive } from '../config';
 
 export const links = [
   ...(tradeLive ? [['Funded Account', '#funded']] : []),
@@ -42,9 +42,6 @@ export default function Nav() {
               </Button>
             ))}
           </Box>
-          <Button color="inherit" href={signInUrl} sx={{ display: { xs: 'none', sm: 'inline-flex' }, mr: 1, px: 1.5, fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0 }}>
-            Sign in
-          </Button>
           <Button variant="contained" href={mainAction.href} sx={{ py: 1, px: { xs: 2, sm: 3 }, whiteSpace: 'nowrap', flexShrink: 0 }}>
             {mainAction.label}
           </Button>
@@ -67,7 +64,6 @@ export default function Nav() {
         </List>
         <Box sx={{ p: 3, mt: 'auto' }}>
           <Button fullWidth variant="contained" href={mainAction.href} onClick={() => setOpen(false)}>{mainAction.label}</Button>
-          <Button fullWidth variant="outlined" href={signInUrl} sx={{ mt: 1.5, borderColor: 'rgba(18,40,74,.25)' }}>Sign in</Button>
         </Box>
       </Drawer>
     </AppBar>

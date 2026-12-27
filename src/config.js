@@ -51,7 +51,6 @@ export const tradeLive = true;
 export const tradeOpen = false;
 // The page's main button, wherever it appears.
 export const mainAction = tradeOpen ? { label: 'Get funded', href: `${tradeUrl}/signin?register=1` } : { label: 'Get notified', href: '#notify' };
-export const signInUrl = `${tradeUrl}/signin`;
 
 // Shown as "coming soon"; not offered on the contact form until they open (and added to office_names()).
 export const upcoming = ['KPHB, Hyderabad', 'Nellore'];
