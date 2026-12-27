@@ -54,16 +54,17 @@ export const legalDocs = {
       ]],
       ['What we collect', [
         'Website contact form: your name, phone number, email (optional), preferred office, interest and message, and the IP address the request came from (to stop spam).',
+        'Exit Trade launch list: your name, email and mobile number (optional), and whether we have emailed you.',
         'Website analytics, unless you turn it off: pages viewed, how far you scroll, links clicked to leave the site, device and browser type, and approximate location from your IP address. Collected through Google Analytics with a random identifier, never your name, phone, email or account details. The client portal is never tracked.',
         'Clients: identity and KYC details (name, PAN, Aadhaar last 4 digits, date of birth, address, photos of KYC documents), contact details, bank account details, the signed agreement with the date, time, IP address and device of signing, and your investment records (deposits, daily results, payouts, withdrawals).',
       ]],
       ['Why we use it', [
-        'To answer your enquiry; to open and run your account under your agreement; to pay you; to meet legal obligations including KYC and anti-money-laundering rules under the Prevention of Money Laundering Act, 2002, tax law and regulators\' requirements; and to prevent fraud.',
+        'To tell you about Exit Trade and its launch, if you join the launch list: reply "unsubscribe" to any of those emails to stop. To answer your enquiry; to open and run your account under your agreement; to pay you; to meet legal obligations including KYC and anti-money-laundering rules under the Prevention of Money Laundering Act, 2002, tax law and regulators\' requirements; and to prevent fraud.',
         'Website analytics: to see which pages are useful and where the website can be improved.',
-        'We do not sell your data and do not use it for advertising.',
+        'We do not sell your data or share it with advertisers.',
       ]],
       ['Consent', [
-        'We process your data with your consent, given when you submit the contact form or sign the client agreement, and where the law otherwise permits. You may withdraw consent at any time by contacting us. Withdrawal does not affect processing already done, and we may need to keep records the law requires.',
+        'We process your data with your consent, given when you submit the contact form, join the launch list or sign the client agreement, and where the law otherwise permits. You may withdraw consent at any time by contacting us. Withdrawal does not affect processing already done, and we may need to keep records the law requires.',
       ]],
       ['Who we share it with', [
         'Only as needed: our bank (to make payouts), the partner who introduced you (your name, contact and account figures, never your PAN, Aadhaar or full bank account number), our technology providers who host the portal under confidentiality obligations, and authorities when the law requires.',
@@ -71,7 +72,7 @@ export const legalDocs = {
         'Our hosting provider may store data on servers in India or abroad, subject to the DPDP Act and any restrictions notified under it.',
       ]],
       ['How long we keep it', [
-        'Contact form requests: up to 2 years. Client records: for the life of the account and at least 5 years after it closes, or longer if a law, regulator or dispute requires.',
+        'Contact form requests and the launch list: up to 2 years, or until you ask us to remove you. Client records: for the life of the account and at least 5 years after it closes, or longer if a law, regulator or dispute requires.',
       ]],
       ['How we protect it', [
         'PAN, Aadhaar, bank account numbers, KYC photos and signed agreements are stored encrypted. Access is limited by role, every change is logged, and records are never deleted while they must be kept.',

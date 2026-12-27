@@ -19,6 +19,8 @@ initAnalytics();
 // once the first screen is up, so the first load on a slow phone carries only what it shows.
 const loadLower = () => import('./sections/Lower');
 const Lower = lazy(loadLower);
+const loadFunded = () => import('./sections/Funded');
+const Funded = lazy(loadFunded);
 
 // #/terms, #/privacy and #/risk show a legal page; any other hash is a section of the home page.
 function useLegalPage() {
@@ -51,6 +53,7 @@ export default function App() {
   const [intro, setIntro] = useState(!entered);
   // fetch the lower half once the opening sequence has played (about 9s), or straight away if the visitor touches,
   // scrolls or taps first, or arrived on a link to a section
+  useEffect(() => { if (tradeLive) loadFunded(); }, []);
   useEffect(() => {
     if (window.location.hash.length > 2) { loadLower(); return; }
     const evs = ['pointerdown', 'scroll', 'keydown'];
@@ -69,7 +72,7 @@ export default function App() {
       {legal ? <Legal doc={legal} /> : (
         <main>
           <Hero />
-          {tradeLive && <FundedChallenge />}
+          {tradeLive && <><FundedChallenge /><Suspense fallback={<div style={{ minHeight: '250vh' }} />}><Funded /></Suspense></>}
           <QuantStory />
           <Services />
           <Why />

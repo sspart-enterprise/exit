@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { m, AnimatePresence, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion';
-import { tradeOpen, tradeUrl } from '../config';
+import { mainAction, tradeOpen } from '../config';
 import FundedCard from '../components/FundedCard';
 import { ink } from '../theme';
 
@@ -141,10 +141,11 @@ export default function FundedChallenge() {
             <Typography sx={{ mt: { xs: 2, md: 2.5 }, maxWidth: 420, color: soft, fontSize: { xs: 16, md: 18 }, lineHeight: 1.6, '@media (max-width: 899px) and (max-height: 760px)': { display: 'none' } }}>
               Trade a fully funded account on Exit Trade. Hit the target and get paid.
             </Typography>
-            <Button size="large" variant="contained" href={tradeOpen ? tradeUrl : undefined} disabled={!tradeOpen} sx={{ mt: { xs: 2.5, md: 3.5 }, py: { xs: 1.3, md: 1.6 }, px: 3.6, fontSize: 16, bgcolor: sapphire, '&:hover': { bgcolor: '#24508E' }, '&.Mui-disabled': { bgcolor: sapphire, color: '#fff' },
-              boxShadow: '0 18px 36px -14px rgba(53,103,170,.6)' }}>
-              {tradeOpen ? 'Get a funded account' : 'Coming soon'}
-            </Button>
+            {!tradeOpen && <Typography sx={{ mt: { xs: 2, md: 3 }, color: sapphire, fontSize: 15, fontWeight: 700 }}>Coming soon</Typography>}
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: tradeOpen ? { xs: 2.5, md: 3.5 } : 1.2 }}>
+              <Button size="large" variant="contained" href={mainAction.href} sx={{ py: { xs: 1.3, md: 1.6 }, px: 3.6, fontSize: 16 }}>{mainAction.label}</Button>
+              <Button size="large" variant="outlined" href="#plans" sx={{ py: { xs: 1.3, md: 1.6 }, px: 3.2, fontSize: 16, borderColor: 'rgba(18,40,74,.25)' }}>Plans and rules</Button>
+            </Box>
             <Box sx={{ display: { xs: 'none', md: 'block' } }}>
           <Steps drawn={drawn} reduce={reduce} active={active} />
             </Box>
@@ -212,7 +213,7 @@ export default function FundedChallenge() {
           <Steps drawn={drawn} reduce={reduce} active={active} />
             </Box>
             <Typography variant="caption" component="p" sx={{ mt: { xs: 2, md: 3 }, pr: { sm: 9, lg: 0 }, color: soft, opacity: 0.75, fontSize: 11.5 }}>
-              Sample account, for illustration only. Trading involves risk. See the full rules and payouts on Exit Trade before you sign up.
+              Sample account, for illustration only. Trading involves risk. See the plans and rules below.
             </Typography>
           </Box>
         </Container>

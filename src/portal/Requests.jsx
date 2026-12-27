@@ -199,7 +199,7 @@ export default function Requests({ profile }) {
       <Panel>
         {list.length === 0 && (
           <Typography color="text.secondary" sx={{ px: 3, py: 5, textAlign: 'center' }}>
-            {status !== 'new' ? 'Nothing here.' : isStaff ? 'No new requests. New ones from the website appear here.' : 'No new requests. When Exit passes one to you, it appears here.'}
+            {status !== 'new' ? 'Nothing here.' : isStaff ? 'No new requests. Since the website moved, new ones appear at admin.exitstocks.com under Website enquiries.' : 'No new requests. When Exit passes one to you, it appears here.'}
           </Typography>
         )}
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>

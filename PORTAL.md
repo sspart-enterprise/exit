@@ -148,9 +148,11 @@ Anyone can change their own password from their Account page. An admin can't rem
 
 ## Call-back requests
 
-The website's contact form saves each request to the portal's **Requests** page for the office the visitor chose. Admins see every office. Staff see the office set on their login (Partners page → logins → Office); staff with "All offices" see everything. Partners see only the requests allocated to them.
+**Since the website moved to one page, new website requests go to admin.exitstocks.com → Website enquiries, not here.** The portal keeps the older ones, and any added with Add request.
 
-Staff can call or WhatsApp from the request, add a note, and mark it contacted, closed or reopened. **Add request** logs one that came in by phone or at the office. **Allocated to** passes a request to a partner: that partner then sees it on their own Requests page and can add notes and change its status, but can't pass it on. Exit still sees it. Requests are never deleted. The form has a hidden bot trap and limits repeats: 3 an hour from one phone number, and 5 every 10 minutes from one network. The office list is `offices` in `src/config.js` plus `office_names()` in the database; change both together.
+The website's contact form used to save each request to the portal's **Requests** page for the office the visitor chose. Admins see every office. Staff see the office set on their login (Partners page → logins → Office); staff with "All offices" see everything. Partners see only the requests allocated to them.
+
+Staff can call or WhatsApp from the request, add a note, and mark it contacted, closed or reopened. **Add request** logs one that came in by phone or at the office. **Allocated to** passes a request to a partner: that partner then sees it on their own Requests page and can add notes and change its status, but can't pass it on. Exit still sees it. Requests are never deleted. The old form had a hidden bot trap and limited repeats: 3 an hour from one phone number, and 5 every 10 minutes from one network. The office list is `offices` in `src/config.js` plus `office_names()` in the database; change both together.
 
 ## Encryption
 

@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Exit Stocks Broker Pvt. Ltd. | Stock & Mutual Fund Advisory — Hyderabad, Guntur, Kurnool & Ongole</title>
-    <meta name="description" content="Exit Stocks Broker Private Limited — quant-driven investing: stock advisory, mutual fund advisory, portfolio and wealth management from our Hyderabad, Guntur, Kurnool and Ongole offices. Call or WhatsApp +91 99890 29916." />
+    <meta name="description" content="Exit Stocks Broker Private Limited — quant-driven investing and funded trading accounts: stock advisory, mutual fund advisory, portfolio and wealth management from our Hyderabad, Guntur, Kurnool and Ongole offices. Call or WhatsApp +91 99890 29916." />
     <link rel="canonical" href="https://exitstocks.com/" />
     <meta property="og:url" content="https://exitstocks.com/" />
     <meta name="theme-color" content="#12284A" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Exit Stocks Broker Pvt. Ltd." />
-    <meta property="og:title" content="Exit — AI‑powered, quant‑driven investing" />
-    <meta property="og:description" content="The market rewards discipline. Our AI never breaks it. Stock and mutual fund advisory, portfolio and wealth management from Hyderabad, Guntur, Kurnool and Ongole." />
+    <meta property="og:title" content="Exit — quant‑driven investing and funded trading" />
+    <meta property="og:description" content="The market rewards discipline. Our AI never breaks it. Funded trading accounts, stock and mutual fund advisory, portfolio and wealth management from Hyderabad, Guntur, Kurnool and Ongole." />
     <meta property="og:image" content="https://exitstocks.com/media/og-share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -31,6 +31,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Paint the intro's glass key straight away, where Intro.jsx puts it, instead of a blank page while the code loads. React replaces it. -->
+    <style>
+      #boot { position: fixed; inset: 0; background: #050507; --up: 74.14px; }
+      #boot img { position: absolute; left: 50%; top: calc(50% - var(--up)); transform: translate(-50%, -50%); height: min(58svh, 560px, 112vw); width: auto; filter: drop-shadow(0 30px 60px rgba(10, 46, 138, .45)); }
+      @media (min-width: 600px) { #boot { --up: 66.34px; } }
+      @media (min-width: 900px) { #boot { --up: 81.69px; } }
+    </style>
+    <script>if (!sessionStorage.getItem('exitEntered') && location.hash.length <= 2) document.getElementById('root').innerHTML = '<div id="boot"><img src="media/exit-keycap.webp" alt="" fetchpriority="high" /></div>';</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Container, Typography, ButtonBase, Button } from '@mui/material';
 import { m, useReducedMotion } from 'framer-motion';
-import { offices, stats, tradeLive, tradeOpen, tradeUrl } from '../config';
+import { offices, stats, tradeLive } from '../config';
 import FundedCard from '../components/FundedCard';
 import HeroRibbon from '../components/HeroRibbon';
 import { hold } from '../components/pace';
@@ -24,28 +24,32 @@ const ORB = { cloud: 'cloud', scores: 'cloud', picks: 'picks', trade: 'picks', i
 // the ribbon builds and the picks light up; after 10s the two doors take turns, forever
 const LOOP_AFTER = 10000, LOOP_EVERY = 5000;
 
+// the two things Exit offers; each leads to its own part of the page
 const doors = [
-  { key: 'trade', dot: gold, label: 'Trade with us', href: tradeOpen ? tradeUrl : '#funded' },
-  { key: 'invest', dot: blue, label: 'Invest with our models', href: '#contact' },
+  { key: 'trade', dot: gold, label: 'Funded account', line: 'Trade with our capital', href: '#funded' },
+  { key: 'invest', dot: blue, label: 'Invest in our models', line: 'Picked by our AI', href: '#model' },
 ];
 
 function Doors({ mode, setHover }) {
   return (
     <Box role="group" aria-label="Choose how to start"
-      sx={{ display: 'inline-flex', p: { xs: 0.4, sm: 0.6 }, gap: 0.4, borderRadius: 99,
+      sx={{ display: 'inline-grid', gridTemplateColumns: '1fr 1fr', width: { xs: '100%', sm: 'auto' }, p: 0.6, gap: 0.6, borderRadius: { xs: 5, sm: 99 },
         bgcolor: 'rgba(255,255,255,.8)', backdropFilter: 'blur(14px)', boxShadow: '0 24px 60px -28px rgba(10,24,48,.45), 0 0 0 1px rgba(18,40,74,.08)' }}>
       {doors.map((d) => {
         const on = mode === d.key;
         const fill = d.key === 'trade' ? ink : blue;
+        const dot = on && d.key === 'invest' ? '#fff' : d.dot; // blue on blue would vanish
         return (
           <ButtonBase key={d.key} component="a" href={d.href}
             onMouseEnter={() => setHover(d.key)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(d.key)} onBlur={() => setHover(null)}
-            sx={{ gap: 1.25, px: { xs: 1.6, sm: 3, md: 3.5 }, py: { xs: 0.9, sm: 1.5, md: 2 }, borderRadius: 99, justifyContent: 'center',
-              fontSize: { xs: 12.5, sm: 16, md: 17 }, fontWeight: 600, whiteSpace: 'nowrap', letterSpacing: '-0.01em',
+            sx={{ gap: 1.5, px: { xs: 1, sm: 3.5, md: 4.5 }, py: { xs: 1.4, md: 1.7 }, borderRadius: { xs: 4, sm: 99 }, justifyContent: 'center',
               color: on ? '#fff' : ink, bgcolor: on ? fill : 'transparent',
-              transition: 'background-color .35s, color .35s', '&:hover': { bgcolor: fill, color: '#fff' } }}>
-            <Box component="span" sx={{ display: { xs: 'none', sm: 'block' }, width: 9, height: 9, borderRadius: '50%', bgcolor: d.dot, boxShadow: `0 0 0 4px ${d.dot}33`, flexShrink: 0 }} />
-            {d.label}
+              transition: 'background-color .35s, color .35s', '&:hover, &:focus-visible': { bgcolor: fill, color: '#fff' } }}>
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'block' }, width: 9, height: 9, borderRadius: '50%', bgcolor: dot, boxShadow: `0 0 0 4px ${dot}${dot === '#fff' ? '4' : '33'}`, transition: 'background-color .35s, box-shadow .35s', flexShrink: 0 }} />
+            <Box component="span" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
+              <Box component="span" sx={{ display: 'block', fontSize: { xs: 15, sm: 17, md: 18 }, fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.01em' }}>{d.label}</Box>
+              <Box component="span" sx={{ display: 'block', mt: 0.3, fontSize: { xs: 12.5, sm: 14 }, lineHeight: 1.35, opacity: 0.8 }}>{d.line}</Box>
+            </Box>
           </ButtonBase>
         );
       })}
@@ -113,7 +117,6 @@ export default function Hero() {
   // hovering a door shows it; letting go hands the scene back to the loop
   const mode = hover ?? step;
   scene.current = ORB[mode] ?? 'picks';
-  const onHover = setHover;
 
   useEffect(() => {
     if (reduce) return;
@@ -142,15 +145,15 @@ export default function Hero() {
           <Box sx={{ ...enter(24, 0, 0.8), maxWidth: { xs: 360, sm: 680, md: 1200 }, mx: 'auto', textShadow: '0 0 40px #fff, 0 0 18px #fff' }}>
             <Typography variant="h1" component="h1" sx={{ ...intro, color: ink }}>The market rewards discipline.<br /><Decode text="Our AI never breaks it." go={faded} onDone={() => setTimeout(() => setDecoded(true), 300)} /></Typography>
             <Typography component="p" sx={{ mt: { xs: 2, md: 3.5 }, fontSize: { xs: 17, sm: 26, md: 36 }, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.03em', color: '#3567AA', textWrap: 'balance' }}>
-              Welcome to Exit, an AI‑powered, quant‑driven investing firm.
+              Welcome to Exit, for quant‑driven investing and funded trading.
             </Typography>
             <Typography component="p" sx={{ mt: 1, mx: 'auto', fontSize: { xs: 16, md: 18 }, lineHeight: 1.5, color: 'text.secondary', textWrap: 'balance' }}>
-              Every call starts with a model, not a mood.
+              Invest in our AI models, or trade with our capital and keep 90% of the profit.
             </Typography>
           </Box>
           {/* the button follows the headline; when it has landed, the words unscramble */}
           <Box onAnimationEnd={() => setTimeout(() => setFaded(true), 100)} sx={{ ...enter(16, 0.6, 0.6), mt: { xs: 4, md: 5 } }}>
-            {tradeLive ? <Doors mode={mode} setHover={onHover} /> : (
+            {tradeLive ? <Doors mode={mode} setHover={setHover} /> : (
               <Button size="large" variant="contained" href="#contact" sx={{ py: 1.8, px: 4, fontSize: 17 }}>Book a free consultation</Button>
             )}
           </Box>

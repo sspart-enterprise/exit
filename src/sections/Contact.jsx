@@ -6,23 +6,10 @@ import PhoneIcon from '@mui/icons-material/PhoneOutlined';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { company, offices, interests } from '../config';
 import { accent, ink, mist } from '../theme';
+import { send, validEmail, validPhone } from '../api';
+import BotTrap from '../components/BotTrap';
 
 const empty = { name: '', phone: '', email: '', interest: interests[1], city: offices[0].city, message: '', website: '' };
-
-// Saves the request for the chosen office (portal → Requests). A plain fetch keeps the landing page free of the
-// Supabase library. Without portal settings in the build, falls back to the visitor's email app.
-const api = import.meta.env.VITE_SUPABASE_URL;
-const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-async function sendRequest(f) {
-  const r = await fetch(`${api}/rest/v1/rpc/request_consultation`, {
-    method: 'POST',
-    headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_name: f.name, p_phone: f.phone, p_email: f.email, p_interest: f.interest, p_office: f.city, p_message: f.message, p_website: f.website }),
-  });
-  if (r.ok) return null;
-  const body = await r.json().catch(() => ({}));
-  return body.message ?? "Couldn't send your request. Please call us or use WhatsApp.";
-}
 
 const tel = `tel:${company.phone.replace(/\s/g, '')}`;
 
@@ -67,8 +54,8 @@ export default function Contact() {
 
   const errors = {
     name: !f.name.trim() && 'Please enter your name',
-    phone: !/^[+\d][\d\s-]{9,14}$/.test(f.phone.trim()) && 'Enter a valid phone number',
-    email: f.email && !/^\S+@\S+\.\S+$/.test(f.email) && 'Enter a valid email',
+    phone: !validPhone(f.phone) && 'Enter a valid phone number',
+    email: f.email && !validEmail(f.email) && 'Enter a valid email',
   };
   const valid = !Object.values(errors).some(Boolean);
 
@@ -76,14 +63,9 @@ export default function Contact() {
     e.preventDefault();
     setTouched(true);
     if (!valid || sending) return;
-    if (!api) {
-      const body = `Name: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nInterested in: ${f.interest}\nPreferred office: ${f.city}\n\n${f.message}`;
-      window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(`Consultation request — ${f.interest}`)}&body=${encodeURIComponent(body)}`;
-      return setSent('email');
-    }
     setSending(true);
     setSendError('');
-    const problem = await sendRequest(f).catch(() => "Couldn't send your request. Please check your connection, or call us.");
+    const problem = await send('consultations', { name: f.name, mobile: f.phone, email: f.email, interest: f.interest, office: f.city, message: f.message, website: f.website });
     setSending(false);
     if (problem) return setSendError(problem);
     setSent(f.city);
@@ -117,13 +99,10 @@ export default function Contact() {
                 {interests.map((c) => <MenuItem key={c} value={c}>{c}</MenuItem>)}
               </TextField>
               <TextField label="Message (optional)" multiline minRows={3} value={f.message} onChange={set('message')} sx={{ gridColumn: { sm: '1 / -1' } }} />
-              {/* Hidden from people; bots that fill every field get silently ignored. */}
-              <Box component="input" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set('website')}
-                sx={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
+              <BotTrap value={f.website} onChange={set('website')} />
             </Box>
             {sendError && <Alert severity="error" sx={{ mt: 3 }}>{sendError}</Alert>}
-            {sent === 'email' && <Alert severity="success" sx={{ mt: 3 }}>Your email app should now be open with your request — just hit send. Prefer WhatsApp? Use the green button.</Alert>}
-            {sent && sent !== 'email' && <Alert severity="success" sx={{ mt: 3 }}>Thank you, we've received your request. Our {sent} office will call you within one working day.</Alert>}
+            {sent && <Alert severity="success" sx={{ mt: 3 }}>Thank you, we've received your request. Our {sent} office will call you within one working day.</Alert>}
             <Button type="submit" size="large" variant="contained" disabled={sending} sx={{ mt: 3, width: { xs: '100%', sm: 'auto' } }}>
               {sending ? 'Sending…' : 'Request a call back'}
             </Button>

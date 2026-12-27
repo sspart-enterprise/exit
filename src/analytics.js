@@ -24,10 +24,17 @@ function load() {
   window.gtag('js', new Date());
   // Page views (load + hash changes) come from the stream's enhanced measurement.
   window.gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
-  document.head.appendChild(s);
+  // The tag is the page's biggest download, so it waits until the page is up; what's queued above is sent then.
+  const fetchTag = () => {
+    if (!analyticsOn()) { loaded = false; return; } // turned off meanwhile
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+    document.head.appendChild(s);
+  };
+  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(fetchTag, { timeout: 3000 }) : setTimeout(fetchTag, 1000));
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
 }
 
 export function setConsent(c) {
