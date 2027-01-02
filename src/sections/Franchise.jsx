@@ -12,7 +12,6 @@ const services = [...interests.filter((i) => i !== 'Something else'), 'Funded tr
 const provides = [
   ['Training', 'We teach you and your staff our services, how to explain risk, and how to look after a client.'],
   ['Help with clients', 'Our team supports you through a client’s paperwork, KYC and agreement.'],
-  ['The partner portal', 'See your clients, their accounts and their payouts in one place, on your phone or computer.'],
   ['The Exit name', 'Signboard designs, brochures and digital material, ready to use.'],
   ['A person to call', 'One contact at Exit who knows you and your office.'],
 ];
