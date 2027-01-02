@@ -13,6 +13,7 @@ export const links = [
   ['SIP Calculator', '#calculator'],
   ['Risk Check', '#risk'],
   ['Offices', '#offices'],
+  ['Franchise', '#/franchise'],
   ['Contact', '#contact'],
 ];
 

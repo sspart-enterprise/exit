@@ -53,7 +53,7 @@ export const tradeOpen = false;
 export const mainAction = tradeOpen ? { label: 'Get funded', href: `${tradeUrl}/signin?register=1` } : { label: 'Get notified', href: '#notify' };
 
 // Shown as "coming soon"; not offered on the contact form until they open (and added to office_names()).
-export const upcoming = ['KPHB, Hyderabad', 'Nellore'];
+export const upcoming = ['KPHB, Hyderabad', 'Nellore', 'Udupi, Karnataka'];
 
 export const stats = [
   { value: 12, suffix: '+', label: 'Years of market experience' }, // STUB
