@@ -49,7 +49,7 @@ export const tradeUrl = import.meta.env.VITE_TRADE_URL ?? 'https://trade.exitsto
 export const tradeLive = true;
 // Funded account shown, but Exit Trade isn't open: its buttons say "Get notified" and lead to the launch list form on this page. Flip to true at launch.
 export const tradeOpen = false;
-// The page's main button, wherever it appears.
+// The funded account's main button (the header's too, once Exit Trade opens).
 export const mainAction = tradeOpen ? { label: 'Get funded', href: `${tradeUrl}/signin?register=1` } : { label: 'Get notified', href: '#notify' };
 
 // Shown as "coming soon"; not offered on the contact form until they open (and added to office_names()).

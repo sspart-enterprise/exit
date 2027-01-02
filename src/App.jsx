@@ -6,7 +6,7 @@ import Why from './sections/Why';
 import FranchiseInvite from './sections/FranchiseInvite';
 import FundedChallenge from './sections/FundedChallenge';
 import QuantStory from './sections/QuantStory';
-import { tradeLive } from './config';
+import { mainAction, tradeLive, tradeOpen } from './config';
 import Footer from './sections/Footer';
 import Legal, { legalDocs } from './sections/Legal';
 import FloatingActions from './components/FloatingActions';
@@ -23,6 +23,10 @@ const Lower = lazy(loadLower);
 const loadFunded = () => import('./sections/Funded');
 const Funded = lazy(loadFunded);
 const Franchise = lazy(() => import('./sections/Franchise'));
+
+// The header's and the phone bar's main button: whatever this page is for. "Get notified" stays in the funded account section.
+const bookCall = { label: 'Book a call', href: '#contact' };
+const applyNow = { label: 'Apply now', onClick: () => document.getElementById('apply')?.scrollIntoView() };
 
 const isPage = (name) => name === 'franchise' || !!legalDocs[name];
 
@@ -52,6 +56,7 @@ function usePage() {
 
 export default function App() {
   const page = usePage();
+  const action = page === 'franchise' ? applyNow : bookCall;
   // the glass key greets each new session; a link to a section or a legal page goes straight in
   const [entered, setEntered] = useState(() => !!sessionStorage.getItem('exitEntered') || window.location.hash.length > 2);
   const [intro, setIntro] = useState(!entered);
@@ -72,7 +77,7 @@ export default function App() {
     <>
       {intro && <Intro onEnter={enter} onGone={() => setIntro(false)} />}
       {entered && <>
-      <Nav />
+      <Nav action={tradeOpen && action === bookCall ? mainAction : action} />
       {page === 'franchise' ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Franchise /></Suspense> : page ? <Legal doc={page} /> : (
         <main>
           <Hero />
@@ -86,7 +91,7 @@ export default function App() {
         </main>
       )}
       <Footer />
-      <FloatingActions />
+      <FloatingActions action={action} />
       <ConsentBanner />
       </>}
     </>

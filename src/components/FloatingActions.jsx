@@ -63,7 +63,7 @@ function ChatWindow({ onClose }) {
   );
 }
 
-export default function FloatingActions() {
+export default function FloatingActions({ action: { label: actionLabel, ...action } }) {
   const [chat, setChat] = useState(false);
   const toggle = () => setChat((c) => !c);
   const bar = { flex: 1, gap: 0.75, minHeight: 44, py: 0.5, borderRadius: 99, fontSize: 13.5, whiteSpace: 'nowrap', minWidth: 0, px: 1, color: ink, '& .MuiButton-startIcon': { m: 0, '& svg': { fontSize: 19 } } };
@@ -85,7 +85,7 @@ export default function FloatingActions() {
         >
           <Button href={tel} startIcon={<CallIcon />} sx={bar}>Call</Button>
           <Button onClick={toggle} startIcon={<WhatsAppIcon sx={{ color: '#128C4B' }} />} sx={bar}>WhatsApp</Button>
-          <Button href="#contact" variant="contained" startIcon={<EventIcon />} sx={{ ...bar, flex: 1.25, color: '#fff', bgcolor: '#3567AA' }}>Book a call</Button>
+          <Button {...action} variant="contained" startIcon={<EventIcon />} sx={{ ...bar, flex: 1.25, color: '#fff', bgcolor: '#3567AA' }}>{actionLabel}</Button>
         </Box>
 
         {/* Larger screens: floating buttons. */}

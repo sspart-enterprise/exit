@@ -182,7 +182,7 @@ export default function Franchise() {
         </Container>
       </Box>
 
-      <Box ref={form} component="section" sx={{ py: { xs: 9, md: 14 }, bgcolor: ink, color: '#fff', scrollMarginTop: 64 }}>
+      <Box id="apply" ref={form} component="section" sx={{ py: { xs: 9, md: 14 }, bgcolor: ink, color: '#fff', scrollMarginTop: 64 }}>
         <Container maxWidth="xl" sx={columns}>
           <Box>
             <Typography variant="h2" sx={{ fontSize: { xs: '2.1rem', md: '3.25rem' } }}>Tell us about you.</Typography>
