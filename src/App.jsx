@@ -3,6 +3,7 @@ import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Services from './sections/Services';
 import Why from './sections/Why';
+import PremiumInvite from './sections/PremiumInvite';
 import FranchiseInvite from './sections/FranchiseInvite';
 import FundedChallenge from './sections/FundedChallenge';
 import QuantStory from './sections/QuantStory';
@@ -22,15 +23,18 @@ const loadLower = () => import('./sections/Lower');
 const Lower = lazy(loadLower);
 const loadFunded = () => import('./sections/Funded');
 const Funded = lazy(loadFunded);
-const Franchise = lazy(() => import('./sections/Franchise'));
+const pages = { franchise: lazy(() => import('./sections/Franchise')), premium: lazy(() => import('./sections/Premium')) };
 
 // The header's and the phone bar's main button: whatever this page is for. "Get notified" stays in the funded account section.
 const bookCall = { label: 'Book a call', href: '#contact' };
 const applyNow = { label: 'Apply now', onClick: () => document.getElementById('apply')?.scrollIntoView() };
 
-const isPage = (name) => name === 'franchise' || !!legalDocs[name];
+const meetUs = { label: 'Meet us', onClick: () => document.getElementById('request')?.scrollIntoView() };
+const actions = { franchise: applyNow, premium: meetUs };
 
-// #/franchise shows the franchise page and #/terms, #/privacy and #/risk a legal page; any other hash is a section of the home page.
+const isPage = (name) => !!pages[name] || !!legalDocs[name];
+
+// #/franchise and #/premium show those pages and #/terms, #/privacy and #/risk a legal page; any other hash is a section of the home page.
 function usePage() {
   const read = () => window.location.hash.replace(/^#\//, '');
   const [page, setPage] = useState(read);
@@ -56,8 +60,9 @@ function usePage() {
 
 export default function App() {
   const page = usePage();
-  const action = page === 'franchise' ? applyNow : bookCall;
+  const action = actions[page] ?? bookCall;
   // the glass key greets each new session; a link to a section or a legal page goes straight in
+  const Page = pages[page];
   const [entered, setEntered] = useState(() => !!sessionStorage.getItem('exitEntered') || window.location.hash.length > 2);
   const [intro, setIntro] = useState(!entered);
   // fetch the lower half once the opening sequence has played (about 9s), or straight away if the visitor touches,
@@ -77,14 +82,15 @@ export default function App() {
     <>
       {intro && <Intro onEnter={enter} onGone={() => setIntro(false)} />}
       {entered && <>
-      <Nav action={tradeOpen && action === bookCall ? mainAction : action} />
-      {page === 'franchise' ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Franchise /></Suspense> : page ? <Legal doc={page} /> : (
+      <Nav dark={page === 'premium'} action={tradeOpen && action === bookCall ? mainAction : action} />
+      {Page ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Page /></Suspense> : page ? <Legal doc={page} /> : (
         <main>
           <Hero />
           {tradeLive && <><FundedChallenge /><Suspense fallback={<div style={{ minHeight: '250vh' }} />}><Funded /></Suspense></>}
           <QuantStory />
           <Services />
           <Why />
+          <PremiumInvite />
           <FranchiseInvite />
           {/* holds the space while it loads, so the page doesn't jump */}
           <Suspense fallback={<div style={{ minHeight: '300vh' }} />}><Lower /></Suspense>
