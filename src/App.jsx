@@ -3,9 +3,10 @@ import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Services from './sections/Services';
 import Why from './sections/Why';
+import FranchiseInvite from './sections/FranchiseInvite';
 import FundedChallenge from './sections/FundedChallenge';
 import QuantStory from './sections/QuantStory';
-import { tradeLive } from './config';
+import { mainAction, tradeLive, tradeOpen } from './config';
 import Footer from './sections/Footer';
 import Legal, { legalDocs } from './sections/Legal';
 import FloatingActions from './components/FloatingActions';
@@ -21,20 +22,27 @@ const loadLower = () => import('./sections/Lower');
 const Lower = lazy(loadLower);
 const loadFunded = () => import('./sections/Funded');
 const Funded = lazy(loadFunded);
+const Franchise = lazy(() => import('./sections/Franchise'));
 
-// #/terms, #/privacy and #/risk show a legal page; any other hash is a section of the home page.
-function useLegalPage() {
+// The header's and the phone bar's main button: whatever this page is for. "Get notified" stays in the funded account section.
+const bookCall = { label: 'Book a call', href: '#contact' };
+const applyNow = { label: 'Apply now', onClick: () => document.getElementById('apply')?.scrollIntoView() };
+
+const isPage = (name) => name === 'franchise' || !!legalDocs[name];
+
+// #/franchise shows the franchise page and #/terms, #/privacy and #/risk a legal page; any other hash is a section of the home page.
+function usePage() {
   const read = () => window.location.hash.replace(/^#\//, '');
   const [page, setPage] = useState(read);
   useEffect(() => {
     const onChange = () => {
       const next = read();
       setPage(next);
-      if (legalDocs[next]) window.scrollTo({ top: 0, behavior: 'instant' }); // instant: a smooth scroll can be cut short when the long home page swaps for the short legal one
-      // Coming back from a legal page: the section only exists after this render, so scroll to it then.
+      if (isPage(next)) window.scrollTo({ top: 0, behavior: 'instant' }); // instant: a smooth scroll can be cut short when the long home page swaps for the short legal one
+      // Coming back from one of these pages: the section only exists after this render, so scroll to it then.
       else requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
     };
-    // tapping the link to the legal page you're already on changes nothing in the address, so no hashchange: go to its top
+    // tapping the link to the page you're already on changes nothing in the address, so no hashchange: go to its top
     const onClick = (e) => {
       const a = e.target.closest?.('a[href^="#/"]');
       if (a && a.getAttribute('href') === window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -43,11 +51,12 @@ function useLegalPage() {
     document.addEventListener('click', onClick);
     return () => { window.removeEventListener('hashchange', onChange); document.removeEventListener('click', onClick); };
   }, []);
-  return legalDocs[page] ? page : null;
+  return isPage(page) ? page : null;
 }
 
 export default function App() {
-  const legal = useLegalPage();
+  const page = usePage();
+  const action = page === 'franchise' ? applyNow : bookCall;
   // the glass key greets each new session; a link to a section or a legal page goes straight in
   const [entered, setEntered] = useState(() => !!sessionStorage.getItem('exitEntered') || window.location.hash.length > 2);
   const [intro, setIntro] = useState(!entered);
@@ -68,20 +77,21 @@ export default function App() {
     <>
       {intro && <Intro onEnter={enter} onGone={() => setIntro(false)} />}
       {entered && <>
-      <Nav />
-      {legal ? <Legal doc={legal} /> : (
+      <Nav action={tradeOpen && action === bookCall ? mainAction : action} />
+      {page === 'franchise' ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Franchise /></Suspense> : page ? <Legal doc={page} /> : (
         <main>
           <Hero />
           {tradeLive && <><FundedChallenge /><Suspense fallback={<div style={{ minHeight: '250vh' }} />}><Funded /></Suspense></>}
           <QuantStory />
           <Services />
           <Why />
+          <FranchiseInvite />
           {/* holds the space while it loads, so the page doesn't jump */}
           <Suspense fallback={<div style={{ minHeight: '300vh' }} />}><Lower /></Suspense>
         </main>
       )}
       <Footer />
-      <FloatingActions />
+      <FloatingActions action={action} />
       <ConsentBanner />
       </>}
     </>

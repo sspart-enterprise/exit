@@ -6,7 +6,7 @@ import { ink } from '../theme';
 
 const empty = { name: '', email: '', mobile: '', website: '' };
 
-// The launch list: one form, and every "Get notified" button on the page leads here.
+// The launch list: one form, and every "Get notified" button in the funded account section leads here.
 export default function Notify() {
   const [f, setF] = useState(empty);
   const [touched, setTouched] = useState(false);

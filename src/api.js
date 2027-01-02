@@ -1,4 +1,4 @@
-// Exit Trade's public API: the plans, the launch list and consultation requests. Staff read both at admin.exitstocks.com.
+// Exit Trade's public API: the plans, the launch list, consultation requests and franchise applications. Staff read them at admin.exitstocks.com.
 const base = import.meta.env.VITE_TRADE_API ?? 'https://trade.exitstocks.com/svc/users/api/v1';
 
 export async function getPlans() {

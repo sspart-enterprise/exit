@@ -3,7 +3,7 @@ import { AppBar, Toolbar, Box, Button, IconButton, Drawer, List, ListItemButton,
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { ink } from '../theme';
-import { company, mainAction, tradeLive } from '../config';
+import { company, tradeLive, tradeOpen } from '../config';
 
 export const links = [
   ...(tradeLive ? [['Funded Account', '#funded']] : []),
@@ -13,10 +13,11 @@ export const links = [
   ['SIP Calculator', '#calculator'],
   ['Risk Check', '#risk'],
   ['Offices', '#offices'],
+  ['Franchise', '#/franchise'],
   ['Contact', '#contact'],
 ];
 
-export default function Nav() {
+export default function Nav({ action: { label: actionLabel, ...action } }) {
   const [open, setOpen] = useState(false);
   const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 24 });
 
@@ -42,8 +43,9 @@ export default function Nav() {
               </Button>
             ))}
           </Box>
-          <Button variant="contained" href={mainAction.href} sx={{ py: 1, px: { xs: 2, sm: 3 }, whiteSpace: 'nowrap', flexShrink: 0 }}>
-            {mainAction.label}
+          {/* phones have the same button in the bar at the bottom until Exit Trade opens */}
+          <Button variant="contained" {...action} sx={{ display: { xs: tradeOpen ? 'inline-flex' : 'none', sm: 'inline-flex' }, py: 1, px: { xs: 2, sm: 3 }, whiteSpace: 'nowrap', flexShrink: 0 }}>
+            {actionLabel}
           </Button>
           <IconButton sx={{ display: { lg: 'none' }, ml: 1, color: ink }} onClick={() => setOpen(true)} aria-label="Open menu">
             <MenuIcon />
@@ -63,7 +65,7 @@ export default function Nav() {
           ))}
         </List>
         <Box sx={{ p: 3, mt: 'auto' }}>
-          <Button fullWidth variant="contained" href={mainAction.href} onClick={() => setOpen(false)}>{mainAction.label}</Button>
+          <Button fullWidth variant="contained" href={action.href} onClick={() => { setOpen(false); action.onClick?.(); }}>{actionLabel}</Button>
         </Box>
       </Drawer>
     </AppBar>
